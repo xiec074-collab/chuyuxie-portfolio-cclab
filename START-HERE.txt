@@ -1,0 +1,8 @@
+Chuyu Xie — CC Lab Portfolio
+
+七个作品已改为本地 p5.js 代码直接运行，不使用 OpenProcessing iframe。
+sketches/ 保存作品代码；vendor/ 保存各作品原用版本的 p5.js。
+保留完整目录结构，通过本地服务器预览，或部署至 GitHub Pages。
+GitHub 仓库根目录应直接包含 index.html、style.css、assets/、sketches/ 和 vendor/。
+Pages 设置：Deploy from a branch → main → /(root)。
+最终提交：网站链接和 GitHub 仓库链接。
