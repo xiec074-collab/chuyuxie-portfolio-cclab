@@ -13,7 +13,7 @@ let bglight = 0;
 let gettingBrighter = true;
 
 function setup() {
-  createCanvas(600, 600).parent("sketch-container");
+  createCanvas(600, 600).parent("sketch-stage");
 }
 
 function draw() {

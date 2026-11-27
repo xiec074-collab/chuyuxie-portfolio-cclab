@@ -22,7 +22,7 @@ let hatGreen;
 let hatBlue;
 
 function setup() {
-  createCanvas(400, 400).parent("sketch-container");
+  createCanvas(400, 400).parent("sketch-stage");
   rectMode(CENTER);
 }
 

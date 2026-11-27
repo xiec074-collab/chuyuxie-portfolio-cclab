@@ -25,7 +25,7 @@ const sageColor = "#9CAF96";
 // ---------- SETUP ----------
 
 function setup() {
-  createCanvas(600, 400).parent("sketch-container");
+  createCanvas(600, 400).parent("sketch-stage");
   textFont("Arial");
   textAlign(CENTER, CENTER);
   resetGame();

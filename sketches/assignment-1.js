@@ -1,5 +1,5 @@
 function setup() {
-  createCanvas(400, 400).parent("sketch-container");
+  createCanvas(400, 400).parent("sketch-stage");
 }
 
 function draw() {

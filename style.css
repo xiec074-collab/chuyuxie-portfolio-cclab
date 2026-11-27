@@ -330,5 +330,108 @@ main { padding-bottom: 65px; }
 .project-card:last-child .project-copy { --note-art:url('assets/note-green-body.png'); }
 .project-card:last-child .project-copy::after { display:none; }
 
-/* Direct p5.js artwork: keep original coordinates and fit narrow screens. */
-.sketch-frame canvas { display: block; max-width: 100%; height: auto !important; margin-inline: auto; }
+/* Interest photographs: black covers fade away on click in 1.3 seconds. */
+.about-section { max-width:1500px; }
+.about-layout { grid-template-columns:.8fr 1.35fr; gap:65px; }
+.interest-board { gap:45px 30px; }
+.interest-board .interest-photo { width:auto; margin:0; padding:12px 12px 10px; }
+.interest-board .interest-photo:nth-of-type(2) { margin-top:45px; }
+.interest-board .interest-photo:nth-of-type(4) { margin-top:25px; }
+.interest-reveal { display:block; position:relative; width:100%; aspect-ratio:4/5; padding:0; border:0; border-radius:0; background:#000; cursor:pointer; overflow:hidden; }
+.interest-reveal img { width:100%; height:100%; aspect-ratio:auto; object-fit:cover; }
+.interest-mask { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:23px; background:#080808; opacity:1; transition:opacity 1.3s ease; pointer-events:none; }
+.interest-intro { color:#fff3dc; text-align:center; font-family:var(--serif); font-style:italic; font-size:17px; font-weight:400; line-height:1.45; }
+.interest-reveal.is-revealed .interest-mask { opacity:0; }
+.interest-photo figcaption { font-family:var(--serif); font-style:italic; }
+.frame-design .interest-reveal { aspect-ratio:3/5; }
+.frame-cooking .interest-reveal { aspect-ratio:1; }
+.travel-frames { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:42px 30px; margin-top:15px; }
+.travel-frames .travel-frame { transform:rotate(-3deg); }
+.travel-frames .travel-frame:nth-child(2) { transform:rotate(4deg); margin-top:30px; }
+.travel-frames .travel-frame:nth-child(3) { transform:rotate(3deg); }
+.travel-frames .travel-frame:nth-child(4) { transform:rotate(-4deg); margin-top:25px; }
+.travel-frame-1 .interest-reveal { aspect-ratio:4/5; }
+.travel-frame-2 .interest-reveal { aspect-ratio:5/4; }
+.travel-frame-3 .interest-reveal { aspect-ratio:3/4; }
+.travel-frame-4 .interest-reveal { aspect-ratio:5/4; }
+.travel-frame:nth-child(even)::after { background-image:url('assets/pin-blue.png'); }
+/* Keep native canvas coordinates; CSS scales only the presentation and pointer mapping. */
+.direct-sketch { width:100%; max-width:var(--canvas-max); margin:30px auto; aspect-ratio:var(--canvas-ratio); line-height:0; background:transparent; }
+.direct-sketch canvas { display:block; width:100% !important; height:auto !important; max-width:100%; box-shadow:4px 7px 10px #0003; touch-action:none; }
+.sketch-page { max-width:1200px; }
+.project-description { max-width:900px; text-align:left; }
+.project-description p { font-size:18px; line-height:1.6; }
+.project-description p:last-child { margin-bottom:0; }
+.project-card:last-child .project-copy::after { display:block; background-image:url('assets/tape-cream.png'); }
+@media(max-width:1000px) {
+ .about-layout { grid-template-columns:.75fr 1fr; gap:35px; }
+ .interest-board { grid-template-columns:1fr; }
+ .interest-board .interest-photo { max-width:430px; width:100%; justify-self:center; }
+ .interest-board .interest-photo:nth-of-type(2),.interest-board .interest-photo:nth-of-type(4) { margin-top:0; }
+ .travel-frames { grid-template-columns:1fr; width:100%; }
+ .travel-frames .travel-frame { margin:0; width:100%; }
+ .interest-reveal { aspect-ratio:4/5; }
+ .frame-design .interest-reveal { aspect-ratio:4/5; }
+}
+@media(max-width:700px) {
+ .about-layout { grid-template-columns:1fr; }
+ .interest-board { padding-top:35px; gap:45px; }
+ .interest-mask { padding:22px; }
+ .project-description { padding:20px; }
+ .direct-sketch { margin:24px auto; }
+}
+@media(prefers-reduced-motion:reduce) { .interest-mask { transition:none; } }
+.travel-frames { align-items:start; }
+body { overflow-x:clip; }
+
+/* About: portrait and larger biography above a smaller, scattered photo board. */
+.about-section { max-width:1350px; }
+.about-layout { display:block; }
+.about-left { display:grid; grid-template-columns:.85fr 1.15fr; align-items:center; gap:75px; max-width:1050px; margin:0 auto; }
+.about-left .portrait-taped { width:100%; max-width:350px; }
+.about-left .bio-note { margin:0; padding:52px 44px 46px; }
+.about-left .bio-note h2 { font-size:38px; }
+.about-left .bio-note h2 span { font-size:27px; }
+.about-left .bio-note p { font-size:21px; line-height:1.6; }
+.interest-board { margin:85px auto 0; padding:0 12px; grid-template-columns:repeat(4,minmax(0,1fr)); gap:35px 30px; align-items:start; }
+.interest-board .interest-label { margin-bottom:15px; }
+.interest-board .interest-photo { width:100%; max-width:235px; justify-self:center; padding:9px 9px 8px; }
+.interest-board .frame-ceramics { max-width:225px; transform:rotate(-5deg); }
+.interest-board .frame-editing { max-width:235px; transform:rotate(4deg); }
+.interest-board .frame-cooking { max-width:215px; transform:rotate(-3deg); }
+.interest-board .frame-design { max-width:225px; transform:rotate(5deg); }
+.interest-board .interest-photo:nth-of-type(2) { margin-top:35px; }
+.interest-board .interest-photo:nth-of-type(3) { margin-top:12px; }
+.interest-board .interest-photo:nth-of-type(4) { margin-top:40px; }
+.interest-mask { padding:14px; }
+.interest-intro { font-size:14px; line-height:1.4; }
+.interest-board .interest-photo figcaption { font-size:21px; padding-top:8px; }
+.frame-cooking .interest-reveal { aspect-ratio:4/5; }
+.frame-design .interest-reveal { aspect-ratio:3/5; }
+.travel-frames { grid-template-columns:repeat(4,minmax(0,1fr)); gap:30px; margin-top:10px; }
+.travel-frames .travel-frame { width:100%; max-width:235px; }
+.travel-frames .travel-frame:nth-child(2) { margin-top:28px; }
+.travel-frames .travel-frame:nth-child(3) { margin-top:8px; }
+.travel-frames .travel-frame:nth-child(4) { margin-top:35px; }
+@media(max-width:1000px) {
+ .about-left { gap:35px; grid-template-columns:.85fr 1.15fr; }
+ .about-left .bio-note { padding:40px 30px; }
+ .about-left .bio-note p { font-size:20px; }
+ .interest-board,.travel-frames { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .interest-board { max-width:620px; }
+ .interest-board .frame-design .interest-reveal { aspect-ratio:3/5; }
+}
+@media(max-width:650px) {
+ .about-left { grid-template-columns:1fr; gap:45px; }
+ .about-left .portrait-taped { max-width:300px; }
+ .about-left .bio-note { max-width:500px; width:100%; justify-self:center; }
+ .about-left .bio-note h2 { font-size:34px; }
+ .interest-board { margin-top:65px; gap:40px 20px; }
+ .travel-frames { gap:40px 20px; }
+}
+@media(max-width:450px) {
+ .interest-board,.travel-frames { grid-template-columns:1fr; }
+ .interest-board .interest-photo,.travel-frames .travel-frame { margin-top:0; }
+ .interest-board { padding:0 20px; gap:40px; }
+ .about-left .bio-note p { font-size:20px; }
+}

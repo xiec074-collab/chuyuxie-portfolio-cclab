@@ -12,7 +12,7 @@ carrying a little of Milo's belief that even an ordinary day deserves celebratio
 // the sketches and reflection are in the file
 
 function setup() {
-  createCanvas(400, 600).parent("sketch-container");
+  createCanvas(400, 600).parent("sketch-stage");
 }
 
 function draw() {

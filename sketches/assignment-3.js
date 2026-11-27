@@ -17,7 +17,7 @@ let lastMinute;
 let lastHour;
 
 function setup() {
-  createCanvas(600, 600).parent("sketch-container");
+  createCanvas(600, 600).parent("sketch-stage");
 
   lastSecond = second();
   lastMinute = minute();

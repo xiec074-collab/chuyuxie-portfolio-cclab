@@ -57,7 +57,7 @@ let visibleVideos = 0;
 
 
 function setup() {
-  createCanvas(800, 1050).parent("sketch-container");
+  createCanvas(800, 1050).parent("sketch-stage");
   textAlign(CENTER, CENTER);
 
   // Keep the simulated data consistent after restarting.
