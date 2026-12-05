@@ -1,36 +1,68 @@
-Chuyu Xie — Portfolio 3 / 本地 p5.js 与兴趣揭开动画
+# Chuyu Xie — Critical Computation Lab Portfolio
 
-打开网站：
-1. 在 VS Code 中打开整个 portfolio-3 文件夹。
-2. 打开 index.html。可以用浏览器直接打开；如果装了 Live Server，也可以右键 Open with Live Server。
-3. 所有图片、脚本和 p5.js 库都已放在文件夹中；保持文件夹完整即可，不依赖 OpenProcessing 嵌入权限。
+## Project Overview
 
-文件说明：
-- index.html：首页；work.html：作品目录；about.html：个人与兴趣；contact.html：联系方式。
-- 七个项目各有独立 HTML 页面。
-- sketches/assignment-1.js 至 assignment-7.js：来自已下载的七个原作ZIP。
-- vendor/：各原作使用的 p5.js 版本，已保存到本地。
-- scripts/interests.js：点击某项兴趣后揭开照片；Travel 四张共同揭开。
-- style.css：页面排版、拼贴字、便利贴、相框和1.3秒动画。
-- assets/：所有图片、简历、图钉和纸张。
+This website is an interactive personal portfolio created for my Critical Computation Lab course at Parsons School of Design. It brings together seven creative coding projects and presents my personal identity, interests, and design aesthetic through an interactive digital experience.
 
-这次更新：
-- 五项兴趣都有统一颜色和字号的英文介绍，黑色遮罩在点击后用1.3秒淡出，刷新恢复。
-- 保留雪山照片，并新增3张旅行照片。四个相框分开摆放，只有第一个有介绍；点任意一个一起揭开。
-- 七个作品直接在网页运行，没有OpenProcessing iframe白框；保留原画布内部尺寸，用CSS按比例放大。
-- 作品页的介绍基于七份reflection重写，加入制作过程。
-- Assignment 5以原代码中的粉色心形为准。
-- Assignment 6以原代码中的固定随机种子模拟数据为准，介绍中说明未测量真实屏幕时间。
-- Work页Suitcase便利贴已补上胶带。
+Rather than creating a conventional portfolio, I wanted the website to feel like a personal scrapbook — a space where visitors can explore my work and gradually discover more about me.
 
-代码改动：
-原作品代码只在createCanvas后添加.parent("sketch-stage")，将画布放到网页指定位置。没有重写原作行为。
+## Inspiration & Visual Design
 
-验证：
-- 浏览器中七个画布均成功创建，检查时未发现运行错误。
-- 放大后Suitcase的点击物品收纳功能已验证。
-- 单项照片揭开、Travel四张同步揭开、刷新恢复已验证。
-- 桌面与手机宽度下的介绍文字均检查了容纳空间。
-- 尚未进行Suitcase从头到尾的完整通关测试。
+My main visual inspiration comes from Pinterest, particularly scrapbook layouts, handmade collages, visual diaries, and playful editorial designs.
 
-原版保留在旁边的portfolio-2-before-p5文件夹中。
+I incorporated elements such as handwritten typography, paper textures, sticky notes, tape, pushpins, and photographs to create a more personal and tactile digital environment
+
+## Website Structure & Interaction Design
+
+### Home
+
+The homepage serves as the entrance to my portfolio. Instead of using only traditional navigation buttons, I designed three collage characters that function as clickable icons, guiding visitors to the Work, About, and Contact pages.
+
+### Work
+
+The Work page presents seven projects completed throughout the Critical Computation Lab course.
+
+Each project has its own page, including a project description, design concept, development process, reflection, and an interactive p5.js sketch.
+
+All seven sketches run directly within the website, allowing visitors to experience and interact with the original projects without leaving the portfolio or opening an external platform.
+
+### About
+
+The About page introduces my personal background, personality, and interests beyond my academic work.
+
+I designed an interactive photo-reveal experience to encourage visitors to actively discover more about me. Each interest is initially covered by a black overlay with an introductory description. When visitors click on it, the overlay gradually fades away over 1.3 seconds, revealing the photograph underneath.&#x20;
+
+Through this design, I wanted the experience of getting to know someone to feel like a gradual process of discovery rather than simply reading a static biography.
+
+### Contact
+
+The Contact page provides my contact information and allows visitors to connect with me.
+
+## File Structure
+
+| File / Folder                 | Description                                                 |
+| ----------------------------- | ----------------------------------------------------------- |
+| `index.html`                  | Homepage                                                    |
+| `work.html`                   | Project gallery                                             |
+| `about.html`                  | Personal introduction and interactive interests             |
+| `contact.html`                | Contact information                                         |
+| Individual project HTML files | Seven creative coding project pages                         |
+| `style.css`                   | Visual design, layout, and animations                       |
+| `scripts/`                    | Website interaction scripts                                 |
+| `sketches/`                   | Seven original p5.js projects                               |
+| `vendor/`                     | Local p5.js libraries                                       |
+| `assets/`                     | Images, collages, textures, résumé, and other visual assets |
+
+## How to View the Website
+
+**Live Website**
+
+[https://xiec074-collab.github.io/chuyuxie-portfolio-cclab/](https://xiec074-collab.github.io/chuyuxie-portfolio-cclab/)
+
+**Run Locally**
+
+1. Download or clone this repository.
+2. Open the entire project folder in VS Code.
+3. Open `index.html` in a browser, or use the Live Server extension in VS Code.
+4. Keep all files and folders together to ensure that the images, scripts, and interactive sketches load correctly.
+
